@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Prasanna builds simple, useful websites and web apps for small businesses — enquiries, bookings, orders and dashboards." />
+<link rel="icon" href="data:," />
+<title>Prasanna — Websites &amp; Web Apps for Small Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef2f5; --ink:#16202e; --muted:#5b6b7c;
+    --line:#dbe3ea; --accent:#0b7a66; --accent-ink:#ffffff; --accent-soft:#e2f2ee;
+    --amber:#e9a319; --amber-soft:#fdf0d3; --navy:#14263f; --navy-ink:#f2f6fb;
+    --shadow:0 18px 44px rgba(20,38,63,.12); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16202e; --surface-2:#1c2a3b; --ink:#eef3f8; --muted:#a7b6c6;
+      --line:#2a3a4d; --accent:#2fbf9f; --accent-ink:#06231c; --accent-soft:#12332c;
+      --amber:#f2b83b; --amber-soft:#3a2f12; --navy:#0a1828; --navy-ink:#eef3f8;
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif; line-height:1.08; letter-spacing:-.015em; margin:0}
+  p{margin:0}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button,[role="button"],select,summary{min-height:44px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.15rem; padding:8px 0}
+  .brand-mark{width:36px; height:36px; border-radius:10px; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:1rem; flex:none}
+  @media (prefers-color-scheme: dark){ .brand-mark{background:var(--accent); color:var(--accent-ink)} }
+  .brand small{display:block; font-family:"Public Sans",sans-serif; font-weight:500; font-size:.72rem; color:var(--muted); letter-spacing:.02em}
+  .nav-links{display:flex; gap:4px; align-items:center}
+  .nav-links a{text-decoration:none; font-weight:600; font-size:.94rem; padding:10px 12px; border-radius:10px; color:var(--muted)}
+  .nav-links a:hover{color:var(--ink); background:var(--surface-2)}
+  .nav-links a.cta{background:var(--accent); color:var(--accent-ink); padding:10px 16px}
+  .nav-links a.cta:hover{background:var(--accent); opacity:.92}
+  @media (max-width:680px){ .nav-links a:not(.cta){display:none} .brand small{display:none} }
+
+  /* Hero */
+  .hero{padding:56px 0 64px}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+  @media (max-width:880px){ .hero{padding:36px 0 44px} .hero-grid{grid-template-columns:1fr; gap:36px} }
+  .avail{display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:.85rem; padding:7px 13px; border-radius:999px; margin-bottom:20px}
+  .avail i{width:8px; height:8px; border-radius:50%; background:var(--accent); flex:none}
+  h1{font-size:clamp(2.35rem,5.6vw,3.7rem); font-weight:800}
+  h1 .hl{color:var(--accent)}
+  .promise{margin-top:20px; font-size:clamp(1.05rem,2.4vw,1.22rem); color:var(--muted); max-width:34em}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:12px 22px; border-radius:13px; font-weight:700; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:transform .15s ease, opacity .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:var(--accent-ink)}
+  .btn-primary:hover{opacity:.92}
+  .btn-ghost{background:var(--surface); border-color:var(--line); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .hero-points{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:28px; color:var(--muted); font-size:.93rem; font-weight:600; list-style:none; padding:0}
+  .hero-points li{display:flex; align-items:center; gap:7px}
+  .hero-points svg{color:var(--accent); flex:none}
+
+  /* Mock browser */
+  .mock{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .mock-bar{display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--line); background:var(--surface-2)}
+  .mock-bar i{width:10px; height:10px; border-radius:50%; background:var(--line); flex:none}
+  .mock-bar i:first-child{background:#e0655a}.mock-bar i:nth-child(2){background:var(--amber)}.mock-bar i:nth-child(3){background:var(--accent)}
+  .mock-url{margin-left:6px; font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:3px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mock-body{padding:20px}
+  .demo-tag{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; background:var(--amber-soft); color:#8a5d00; padding:4px 9px; border-radius:6px}
+  @media (prefers-color-scheme: dark){ .demo-tag{color:var(--amber)} }
+  .inbox-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:12px 0 14px}
+  .inbox-head strong{font-family:"Bricolage Grotesque",sans-serif; font-size:1.12rem}
+  .inbox-head span{color:var(--muted); font-size:.85rem}
+  .req{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-top:1px solid var(--line)}
+  .req:first-of-type{border-top:none}
+  .avatar{width:38px; height:38px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:800; display:grid; place-items:center; flex:none; font-size:.9rem}
+  .req-main{flex:1; min-width:0}
+  .req-main b{display:block; font-size:.96rem; line-height:1.35}
+  .req-main span{color:var(--muted); font-size:.86rem}
+  .pill{flex:none; font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:999px}
+  .pill-new{background:var(--amber-soft); color:#8a5d00}
+  .pill-ok{background:var(--accent-soft); color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .pill-new{color:var(--amber)} }
+  .mock-foot{margin-top:14px; background:var(--surface-2); border-radius:12px; padding:13px 15px; font-size:.9rem; color:var(--muted)}
+  .mock-foot b{color:var(--ink)}
+
+  /* Sections */
+  section{padding:64px 0}
+  @media (max-width:680px){ section{padding:44px 0} }
+  .sec-head{max-width:44em; margin-bottom:36px}
+  .sec-head .mono{color:var(--accent); font-weight:600}
+  .sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem); font-weight:800; margin-top:10px}
+  .sec-head p{color:var(--muted); margin-top:12px; font-size:1.05rem}
+
+  /* Services */
+  .services{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .svc-list{border-top:1px solid var(--line)}
+  .svc{display:grid; grid-template-columns:56px 1fr 1.1fr; gap:20px; padding:26px 4px; border-bottom:1px solid var(--line); align-items:start}
+  .svc-num{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); background:var(--accent-soft); width:44px; height:44px; border-radius:12px; display:grid; place-items:center}
+  .svc h3{font-size:1.28rem; font-weight:700}
+  .svc .for{color:var(--muted); font-size:.92rem; margin-top:5px}
+  .svc p{color:var(--muted)}
+  .svc p b{color:var(--ink)}
+  @media (max-width:760px){ .svc{grid-template-columns:44px 1fr} .svc p{grid-column:2} }
+
+  /* Demos */
+  .demo-grid{display:grid; gap:28px}
+  .demo-card{background:var(--surface); border:1px solid var(--line); border-radius:22px; overflow:hidden}
+  .demo-inner{display:grid; grid-template-columns:.9fr 1.1fr}
+  .demo-inner.flip{grid-template-columns:1.1fr .9fr}
+  .demo-inner.flip .demo-copy{order:2}
+  @media (max-width:860px){ .demo-inner,.demo-inner.flip{grid-template-columns:1fr} .demo-inner.flip .demo-copy{order:0} }
+  .demo-copy{padding:32px}
+  @media (max-width:560px){ .demo-copy{padding:24px 20px} }
+  .demo-copy h3{font-size:1.55rem; font-weight:800; margin-top:14px}
+  .demo-copy>p{color:var(--muted); margin-top:12px}
+  .demo-copy ul{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:9px}
+  .demo-copy li{display:flex; gap:10px; align-items:flex-start; font-size:.97rem}
+  .demo-copy li svg{color:var(--accent); flex:none; margin-top:4px}
+  .demo-visual{background:var(--surface-2); padding:28px; display:flex; align-items:center}
+  @media (max-width:560px){ .demo-visual{padding:18px} }
+  .demo-visual .mock{width:100%; box-shadow:0 10px 28px rgba(20,38,63,.10)}
+
+  /* toggle */
+  .toggle{display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px; margin-bottom:16px}
+  .toggle button{border:none; background:transparent; color:var(--muted); font-weight:700; font-size:.9rem; padding:8px 16px; border-radius:9px; cursor:pointer; min-height:40px}
+  .toggle button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 2px 8px rgba(20,38,63,.12)}
+  .view[hidden]{display:none}
+  .slot-row{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
+  .slot{border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:9px 14px; font-weight:600; font-size:.9rem; cursor:pointer; min-height:42px}
+  .slot[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .slot:disabled{opacity:.4; text-decoration:line-through; cursor:default}
+  .fake-field{border:1.5px solid var(--line); border-radius:11px; padding:11px 14px; color:var(--muted); font-size:.93rem; margin-top:10px; background:var(--surface)}
+  .mock-cta{display:block; text-align:center; background:var(--accent); color:var(--accent-ink); font-weight:700; border-radius:11px; padding:12px; margin-top:14px; font-size:.95rem}
+  .biz-name{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.2rem}
+  .biz-sub{color:var(--muted); font-size:.88rem}
+
+  /* dashboard mock */
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0}
+  .stat{background:var(--surface-2); border-radius:12px; padding:12px}
+  .stat span{display:block; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+  .stat b{font-family:"Bricolage Grotesque",sans-serif; font-size:1.18rem}
+  .stat em{font-style:normal; font-size:.78rem; font-weight:700; color:var(--accent)}
+  @media (max-width:480px){ .stat b{font-size:1rem} }
+  .chart{display:flex; align-items:flex-end; gap:8px; height:104px; padding-top:8px; border-bottom:2px solid var(--line)}
+  .chart i{flex:1; background:var(--accent); border-radius:6px 6px 0 0; opacity:.88; min-height:8px}
+  .chart i.dim{background:var(--line)}
+  .chart-labels{display:flex; gap:8px; margin-top:7px}
+  .chart-labels span{flex:1; text-align:center; font-size:.7rem; color:var(--muted); font-weight:600}
+
+  /* local dashboard mock */
+  .today-row{display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0 4px}
+  .temp{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.9rem}
+  .event{display:flex; gap:14px; padding:12px 0; border-top:1px solid var(--line); align-items:baseline}
+  .event time{font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--accent); flex:none; width:74px}
+  .event b{display:block; font-size:.96rem; line-height:1.35}
+  .event span{color:var(--muted); font-size:.86rem}
+
+  /* Process */
+  .process{background:var(--navy); color:var(--navy-ink)}
+  .process .sec-head p{color:#a9bdd2}
+  .process .sec-head .mono{color:var(--amber)}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; counter-reset:step}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr 1fr; gap:28px 20px} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr; gap:24px} }
+  .step{padding-right:26px; position:relative}
+  .step-num{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:2.6rem; color:transparent; -webkit-text-stroke:1.5px var(--amber); line-height:1}
+  .step h3{font-size:1.18rem; font-weight:700; margin:14px 0 8px}
+  .step p{color:#a9bdd2; font-size:.96rem}
+  .step .free{display:inline-block; background:var(--amber); color:#3a2a00; font-weight:800; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; padding:3px 9px; border-radius:6px; margin-left:8px; vertical-align:2px}
+
+  /* Pricing */
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch}
+  @media (max-width:880px){ .price-grid{grid-template-columns:1fr; max-width:520px} }
+  .price-card{background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:30px 28px; display:flex; flex-direction:column}
+  .price-card.featured{border-color:var(--accent); box-shadow:var(--shadow); position:relative}
+  .featured-tag{position:absolute; top:-14px; left:28px; background:var(--accent); color:var(--accent-ink); font-weight:800; font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:999px}
+  .price-card h3{font-size:1.25rem; font-weight:700}
+  .price{margin:16px 0 4px; font-family:"Bricolage Grotesque",sans-serif}
+  .price small{display:block; font-family:"Public Sans",sans-serif; color:var(--muted); font-size:.85rem; font-weight:600}
+  .price b{font-size:2.1rem; font-weight:800}
+  .price-card>p{color:var(--muted); font-size:.96rem; margin-top:8px}
+  .price-card ul{list-style:none; padding:0; margin:20px 0 26px; display:grid; gap:10px; flex:1}
+  .price-card li{display:flex; gap:10px; align-items:flex-start; font-size:.96rem}
+  .price-card li svg{color:var(--accent); flex:none; margin-top:4px}
+  .price-notes{display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:26px; color:var(--muted); font-size:.92rem; font-weight:600}
+  .price-notes span{display:flex; align-items:center; gap:7px}
+  .price-notes svg{color:var(--accent)}
+
+  /* FAQ */
+  .faq{max-width:760px}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer; font-weight:700; font-size:1.05rem; padding:18px 36px 18px 2px; list-style:none; position:relative; display:flex; align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; position:absolute; right:6px; font-size:1.4rem; font-weight:500; color:var(--accent)}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted); padding:0 2px 20px; max-width:62ch}
+
+  /* Contact */
+  .contact{background:var(--surface); border-top:1px solid var(--line)}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr; gap:36px} }
+  .contact h2{font-size:clamp(1.9rem,4.4vw,2.7rem); font-weight:800}
+  .contact .lead{color:var(--muted); font-size:1.08rem; margin-top:16px; max-width:36em}
+  .contact-slot{margin-top:28px; background:var(--accent-soft); border-radius:16px; padding:20px 22px; color:var(--muted)}
+  .contact-slot b{color:var(--ink); display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem; margin-bottom:6px}
+  .contact-email{display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:1.08rem; color:var(--accent); text-decoration:none; word-break:break-all}
+  .contact-email:hover{text-decoration:underline}
+  form{display:grid; gap:16px}
+  label{font-weight:700; font-size:.94rem; display:grid; gap:7px}
+  input,select,textarea{width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); padding:13px 15px; font-size:1rem; min-height:50px}
+  textarea{min-height:104px; resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2.5px solid var(--accent); outline-offset:1px; border-color:transparent}
+  .form-note{color:var(--muted); font-size:.88rem}
+  .prepared{margin-top:6px; background:var(--accent-soft); border-radius:14px; padding:18px; display:none}
+  .prepared.show{display:block}
+  .prepared b{display:block; margin-bottom:8px}
+  .prepared pre{white-space:pre-wrap; font-family:inherit; margin:0 0 14px; color:var(--ink); font-size:.96rem}
+  .prepared .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .copied{color:var(--accent); font-weight:700; font-size:.92rem}
+
+  footer{padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); color:var(--muted); font-size:.92rem}
+  .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px}
+  .foot b{color:var(--ink); font-family:"Bricolage Grotesque",sans-serif}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Prasanna — home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>Prasanna<small>Websites &amp; web apps</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#services">What I build</a>
+      <a href="#demos">Demo projects</a>
+      <a href="#pricing">Packages</a>
+      <a class="cta" href="#contact">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="avail"><i aria-hidden="true"></i> Taking on small first projects</span>
+        <h1>Websites and web apps for <span class="hl">small businesses</span>, built by Prasanna.</h1>
+        <p class="promise">I help small businesses get enquiries, bookings, and orders online with a fast, simple website — and I can build the dashboard behind it too.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demos">See demo projects</a>
+          <a class="btn btn-ghost" href="#pricing">Starter packages</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Full-stack developer</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Fixed quote before we start</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Small first version, then grow</li>
+        </ul>
+      </div>
+
+      <div class="mock" role="img" aria-label="Demo preview of an owner dashboard showing new booking and enquiry requests in one list">
+        <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">yourbusiness.in/admin</span></div>
+        <div class="mock-body">
+          <span class="demo-tag">Demo preview</span>
+          <div class="inbox-head"><strong>Today's requests</strong><span>All in one place</span></div>
+          <div class="req">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="req-main"><b>Appointment — tomorrow, 10:30 am</b><span>Booked from your website</span></div>
+            <span class="pill pill-new">New</span>
+          </div>
+          <div class="req">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="req-main"><b>Price enquiry — home service</b><span>Sent through the enquiry form</span></div>
+            <span class="pill pill-new">New</span>
+          </div>
+          <div class="req">
+            <span class="avatar" aria-hidden="true">S</span>
+            <div class="req-main"><b>Order confirmed — ₹850</b><span>Paid online, ready to pack</span></div>
+            <span class="pill pill-ok">Done</span>
+          </div>
+          <p class="mock-foot">No more digging through chats to find who asked for what. <b>Every enquiry and booking lands in one simple list.</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">What I can build</span>
+        <h2>Simple tools that save you phone calls</h2>
+        <p>If customers currently have to call or message you for everything — prices, timings, bookings, orders — a small website with the right system behind it can handle the routine parts.</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc">
+          <span class="svc-num" aria-hidden="true">01</span>
+          <div><h3>Business websites</h3><p class="for">For salons, clinics, coaching centres, gyms, shops &amp; services</p></div>
+          <p>A fast, mobile-friendly site with your services, prices, photos, timings, map and WhatsApp link — so customers <b>find you and trust you</b> before they ever call.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num" aria-hidden="true">02</span>
+          <div><h3>Booking &amp; enquiry systems</h3><p class="for">For appointments, classes, tables &amp; service visits</p></div>
+          <p>Customers pick a time or send an enquiry from the website. You get <b>one tidy list of requests</b> instead of scattered calls and chats.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num" aria-hidden="true">03</span>
+          <div><h3>Simple dashboards</h3><p class="for">For customers, orders, payments &amp; daily records</p></div>
+          <p>A private page where you can see <b>income, expenses, orders or customers in ₹</b> at a glance — no spreadsheets, no notebook maths at month-end.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num" aria-hidden="true">04</span>
+          <div><h3>Custom web apps</h3><p class="for">For the specific thing your business does its own way</p></div>
+          <p>I'm a full-stack developer, so when an off-the-shelf tool doesn't fit, I can build <b>the exact small tool your workflow needs</b> — starting with a small first version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Demo projects</span>
+        <h2>See the kind of thing I build</h2>
+        <p>These are demo projects I built to show what's possible — not client work. Each one can be adapted to your business, your services and your prices.</p>
+      </div>
+
+      <div class="demo-grid">
+
+        <!-- Demo 1 -->
+        <article class="demo-card">
+          <div class="demo-inner">
+            <div class="demo-copy">
+              <span class="demo-tag">Demo / concept</span>
+              <h3>Booking + enquiry website</h3>
+              <p>A local service business website where customers book a slot or send an enquiry — and the owner sees every request in a simple admin view.</p>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Customers book in under a minute, no account needed</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Owner gets one list of new, confirmed and done requests</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Works well on the phones your customers already use</li>
+              </ul>
+            </div>
+            <div class="demo-visual">
+              <div>
+                <div class="toggle" role="group" aria-label="Switch demo view">
+                  <button type="button" id="tab-customer" aria-pressed="true">Customer view</button>
+                  <button type="button" id="tab-owner" aria-pressed="false">Owner view</button>
+                </div>
+                <div class="mock">
+                  <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url" id="demo1-url">glowstudio.in/book</span></div>
+                  <div class="mock-body">
+                    <div class="view" id="view-customer">
+                      <p class="biz-name">Glow Studio</p>
+                      <p class="biz-sub">Salon &amp; grooming · Open till 9 pm</p>
+                      <p style="margin-top:16px;font-weight:700;font-size:.95rem">Pick a time for tomorrow</p>
+                      <div class="slot-row" role="group" aria-label="Demo time slots">
+                        <button type="button" class="slot" aria-pressed="false">10:00 am</button>
+                        <button type="button" class="slot" aria-pressed="true">11:30 am</button>
+                        <button type="button" class="slot" disabled>1:00 pm</button>
+                        <button type="button" class="slot" aria-pressed="false">4:00 pm</button>
+                        <button type="button" class="slot" aria-pressed="false">6:30 pm</button>
+                      </div>
+                      <div class="fake-field">Your name &amp; mobile number</div>
+                      <span class="mock-cta" id="slot-cta">Request 11:30 am slot</span>
+                    </div>
+                    <div class="view" id="view-owner" hidden>
+                      <div class="inbox-head" style="margin-top:0"><strong>Booking requests</strong><span>Owner only</span></div>
+                      <div class="req">
+                        <span class="avatar" aria-hidden="true">P</span>
+                        <div class="req-main"><b>Priya — Haircut, tomorrow 11:30 am</b><span>Just now · from website</span></div>
+                        <span class="pill pill-new">New</span>
+                      </div>
+                      <div class="req">
+                        <span class="avatar" aria-hidden="true">K</span>
+                        <div class="req-main"><b>Karthik — Beard trim, today 5:00 pm</b><span>Confirmed by you</span></div>
+                        <span class="pill pill-ok">Confirmed</span>
+                      </div>
+                      <div class="req">
+                        <span class="avatar" aria-hidden="true">D</span>
+                        <div class="req-main"><b>Divya — Facial enquiry</b><span>Asked about weekend slots</span></div>
+                        <span class="pill pill-new">New</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo 2 -->
+        <article class="demo-card">
+          <div class="demo-inner flip">
+            <div class="demo-copy">
+              <span class="demo-tag">Demo / concept</span>
+              <h3>Small business dashboard</h3>
+              <p>Income, expenses, orders and customers in ₹, on one private page. Built for owners who currently track everything in a notebook or a chat thread.</p>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> This month's numbers at a glance, in rupees</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Add an entry in seconds, from your phone</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Private to you — customers never see this page</li>
+              </ul>
+            </div>
+            <div class="demo-visual">
+              <div class="mock" role="img" aria-label="Demo dashboard with sample figures: income, expenses and balance for the month, with a weekly bar chart">
+                <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">yourbusiness.in/dashboard</span></div>
+                <div class="mock-body">
+                  <div class="inbox-head" style="margin-top:0"><strong>This month</strong><span>Sample figures</span></div>
+                  <div class="stat-row">
+                    <div class="stat"><span>Income</span><b>₹84,200</b><br><em>▲ 12%</em></div>
+                    <div class="stat"><span>Expenses</span><b>₹31,450</b><br><em>▼ 4%</em></div>
+                    <div class="stat"><span>Balance</span><b>₹52,750</b><br><em>Healthy</em></div>
+                  </div>
+                  <div class="chart" aria-hidden="true">
+                    <i class="dim" style="height:38%"></i><i class="dim" style="height:52%"></i><i style="height:64%"></i><i class="dim" style="height:47%"></i><i style="height:78%"></i><i style="height:92%"></i><i style="height:100%"></i>
+                  </div>
+                  <div class="chart-labels" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                  <p class="mock-foot" style="margin-top:16px">Best day this week: <b>Saturday</b> — plan staff and stock around it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo 3 -->
+        <article class="demo-card">
+          <div class="demo-inner">
+            <div class="demo-copy">
+              <span class="demo-tag">Demo / concept</span>
+              <h3>Local information dashboard</h3>
+              <p>Events, timings and useful local information presented as clean, scannable cards — the kind of page people actually check every day.</p>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Today's timings and events, readable in seconds</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Shows I can present live, changing information clearly</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> The same approach works for class timetables, menus &amp; offers</li>
+              </ul>
+            </div>
+            <div class="demo-visual">
+              <div class="mock" role="img" aria-label="Demo local dashboard showing today's weather-style summary and a list of local events with timings">
+                <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">aroundtown.in/today</span></div>
+                <div class="mock-body">
+                  <div class="today-row">
+                    <div><p class="biz-name">Today near you</p><p class="biz-sub">Sample local page</p></div>
+                    <span class="temp">31°</span>
+                  </div>
+                  <div class="event"><time>7:00 am</time><div><b>Morning yoga in the park</b><span>Community ground · Free</span></div></div>
+                  <div class="event"><time>11:00 am</time><div><b>Weekend craft market</b><span>Town hall street · 40+ stalls</span></div></div>
+                  <div class="event"><time>6:45 pm</time><div><b>Evening film show</b><span>Local cinema · Book seats online</span></div></div>
+                  <div class="event"><time>8:00 pm</time><div><b>Live music at the café</b><span>Main road · Walk-ins welcome</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">How working with me works</span>
+        <h2>Small first version. No big leap.</h2>
+        <p>I'm building my freelance practice, so I keep projects small, clear and honest — you always know what's being built, what it costs, and what's next.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Free 15-minute call<span class="free">Free</span></h3>
+          <p>Tell me about your business and what's eating your time. I'll say honestly whether a website would help — and what kind.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Fixed quote, small scope</h3>
+          <p>We agree a small first version and a fixed price in writing before I start. No open-ended hourly billing, no surprises.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Weekly updates</h3>
+          <p>You see real progress every week and can ask for changes as we go — two revision rounds are included.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Launch + handover</h3>
+          <p>Your site goes live and I show you how to use it — checking enquiries, updating prices, the everyday things.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Starter packages</span>
+        <h2>Honest starting prices</h2>
+        <p>These are starting points for a small first version. Your exact quote depends on what you need, and it's fixed in writing before any work begins.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Starter website</h3>
+          <p class="price"><small>from</small><b>₹9,999</b></p>
+          <p>Everything a customer needs to find you, trust you and contact you.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Up to 5 pages — home, services, prices, about, contact</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Mobile-friendly, fast loading</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Enquiry / contact form</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Google Maps &amp; WhatsApp links</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-package="Starter website (from ₹9,999)">Ask about this package</a>
+        </article>
+
+        <article class="price-card featured">
+          <span class="featured-tag">Most useful</span>
+          <h3>Website + booking / enquiry system</h3>
+          <p class="price"><small>from</small><b>₹19,999</b></p>
+          <p>The starter website, plus a system that actually takes bookings and enquiries for you.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Everything in the starter website</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Booking or enquiry flow for your customers</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Simple admin list of every request</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Handover so you can run it yourself</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" data-package="Website + booking/enquiry system (from ₹19,999)">Ask about this package</a>
+        </article>
+
+        <article class="price-card">
+          <h3>Custom web app / dashboard</h3>
+          <p class="price"><small>priced</small><b>After a call</b></p>
+          <p>For customer, order, payment or internal tracking needs that don't fit a standard package.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Built around your exact workflow</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Small first version, fixed quote</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Grows with your business, feature by feature</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Full-stack build — front end and the system behind it</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-package="Custom web app / dashboard (quoted after a call)">Ask about this package</a>
+        </article>
+      </div>
+      <div class="price-notes">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Fixed scope agreed in writing</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 50% advance to start</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Two revision rounds included</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> New features quoted separately</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:18px">
+        <span class="mono">Common questions</span>
+        <h2>Before you ask</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>I already have an Instagram / Facebook page. Do I still need a website?</summary>
+          <p>Maybe not — and I'll tell you if that's the case. A page is great for being seen, but bookings, enquiries, prices and timings are easier for customers on a simple website, and it works for people who aren't on social media. If your page already brings you enough business, keep your money.</p>
+        </details>
+        <details>
+          <summary>I'm not technical. Will I be able to run this?</summary>
+          <p>Yes. I build for owners, not developers: checking requests is one simple list, and at handover I'll walk you through the everyday tasks. If something needs changing later, you can ask me rather than wrestle with it.</p>
+        </details>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>A 15-minute call, your services and prices, a few photos if you have them, and your timings. That's enough for a small first version — we can polish details as we go.</p>
+        </details>
+        <details>
+          <summary>What if I want more features later?</summary>
+          <p>That's the plan. We start small, see what customers actually use, then add features one at a time — each quoted separately before I build it, so costs never creep up silently.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="mono" style="color:var(--accent);font-weight:600">Start a conversation</span>
+        <h2 style="margin-top:10px">Tell me what your business needs</h2>
+        <p class="lead">I'll reply with an honest suggestion — even if it's “you don't need a website yet.” No pressure, no obligation, and the first call is free.</p>
+        <div class="contact-slot">
+          <b>Email me directly</b>
+          <a class="contact-email" href="mailto:pvk13797@zohomail.in">pvk13797@zohomail.in</a>
+        </div>
+      </div>
+
+      <div>
+        <form id="enquiry-form" novalidate>
+          <label>Your name
+            <input type="text" id="f-name" autocomplete="name" placeholder="e.g. Anitha" required>
+          </label>
+          <label>Your business
+            <input type="text" id="f-business" placeholder="e.g. Anitha Beauty Parlour, main road" required>
+          </label>
+          <label>I'm interested in
+            <select id="f-package">
+              <option>Not sure yet — advise me</option>
+              <option>Starter website (from ₹9,999)</option>
+              <option>Website + booking/enquiry system (from ₹19,999)</option>
+              <option>Custom web app / dashboard (quoted after a call)</option>
+            </select>
+          </label>
+          <label>What does your business need?
+            <textarea id="f-need" placeholder="e.g. Customers call all day to ask prices and book slots. I want them to book online instead." required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit" style="width:100%">Prepare my enquiry message</button>
+          <p class="form-note">This prepares a ready-to-send message below — open it in your email app addressed to Prasanna, or copy it. Nothing is sent from this page.</p>
+          <p class="form-note" id="form-error" role="alert" style="color:#c0392b;font-weight:600" hidden>Please fill in your name, business and what you need first.</p>
+        </form>
+
+        <div class="prepared" id="prepared" aria-live="polite">
+          <b>Your message is ready</b>
+          <pre id="prepared-text"></pre>
+          <div class="row">
+            <a class="btn btn-primary" id="email-btn" href="mailto:pvk13797@zohomail.in">Send by email</a>
+            <button class="btn btn-ghost" type="button" id="copy-btn">Copy message</button>
+            <span class="copied" id="copied-note" hidden>Copied — paste it into your email.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b>Prasanna</b> · Websites &amp; web apps for small businesses</span>
+    <span>Demo projects on this page are concepts, shown to illustrate what's possible.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Demo 1: customer / owner toggle
+  var tabC = document.getElementById('tab-customer');
+  var tabO = document.getElementById('tab-owner');
+  var viewC = document.getElementById('view-customer');
+  var viewO = document.getElementById('view-owner');
+  var url = document.getElementById('demo1-url');
+  function show(owner){
+    tabC.setAttribute('aria-pressed', String(!owner));
+    tabO.setAttribute('aria-pressed', String(owner));
+    viewC.hidden = owner;
+    viewO.hidden = !owner;
+    url.textContent = owner ? 'glowstudio.in/admin' : 'glowstudio.in/book';
+  }
+  tabC.addEventListener('click', function(){ show(false); });
+  tabO.addEventListener('click', function(){ show(true); });
+
+  // Demo 1: time slot picker
+  var slots = document.querySelectorAll('.slot:not(:disabled)');
+  var cta = document.getElementById('slot-cta');
+  slots.forEach(function(slot){
+    slot.addEventListener('click', function(){
+      slots.forEach(function(s){ s.setAttribute('aria-pressed','false'); });
+      slot.setAttribute('aria-pressed','true');
+      cta.textContent = 'Request ' + slot.textContent.trim() + ' slot';
+    });
+  });
+
+  // Pricing buttons pre-select the package in the enquiry form
+  var pkgSelect = document.getElementById('f-package');
+  document.querySelectorAll('[data-package]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var wanted = link.getAttribute('data-package');
+      for (var i = 0; i < pkgSelect.options.length; i++){
+        if (pkgSelect.options[i].text === wanted){ pkgSelect.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  // Enquiry form: prepare a copyable message (nothing is sent from this page)
+  var form = document.getElementById('enquiry-form');
+  var prepared = document.getElementById('prepared');
+  var preparedText = document.getElementById('prepared-text');
+  var error = document.getElementById('form-error');
+  var copiedNote = document.getElementById('copied-note');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var business = document.getElementById('f-business').value.trim();
+    var need = document.getElementById('f-need').value.trim();
+    if (!name || !business || !need){
+      error.hidden = false;
+      prepared.classList.remove('show');
+      return;
+    }
+    error.hidden = true;
+    copiedNote.hidden = true;
+    var pkg = pkgSelect.options[pkgSelect.selectedIndex].text;
+    preparedText.textContent =
+      'Hi Prasanna, I\'m ' + name + ' from ' + business + '.\n' +
+      'I\'m interested in: ' + pkg + '.\n' +
+      'What my business needs: ' + need + '\n' +
+      'Could we have a free 15-minute call about it?';
+    document.getElementById('email-btn').href =
+      'mailto:pvk13797@zohomail.in' +
+      '?subject=' + encodeURIComponent('Website enquiry — ' + business) +
+      '&body=' + encodeURIComponent(preparedText.textContent);
+    prepared.classList.add('show');
+    prepared.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var text = preparedText.textContent;
+    function done(){ copiedNote.hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
