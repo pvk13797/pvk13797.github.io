@@ -257,8 +257,10 @@ header.scrolled{box-shadow:0 10px 32px rgba(20,38,63,.12)}
 
 /* Hero: soft spotlight that follows the pointer + staggered entrance */
 .hero{position:relative; overflow:hidden}
-.hero::before{content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(min(560px,90vw) circle at var(--mx,72%) var(--my,28%), var(--spotlight), var(--spotlight-fade) 70%)}
+@media (hover:hover) and (pointer:fine){
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(560px circle at var(--mx,72%) var(--my,28%), var(--spotlight), var(--spotlight-fade) 70%)}
+}
 .hero-grid{position:relative}
 .hero-grid>div:first-child>*{animation:rise .7s cubic-bezier(.22,1,.36,1) backwards}
 .hero-grid>div:first-child>*:nth-child(2){animation-delay:.08s}
