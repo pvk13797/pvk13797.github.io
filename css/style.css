@@ -2,14 +2,14 @@
   --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef2f5; --ink:#16202e; --muted:#5b6b7c;
   --line:#dbe3ea; --accent:#0b7a66; --accent-ink:#ffffff; --accent-soft:#e2f2ee;
   --amber:#e9a319; --amber-soft:#fdf0d3; --navy:#14263f; --navy-ink:#f2f6fb;
-  --shadow:0 18px 44px rgba(20,38,63,.12); --radius:18px;
+  --shadow:0 18px 44px rgba(20,38,63,.12); --radius:18px; --spotlight:rgba(11,122,102,.10); --spotlight-fade:rgba(11,122,102,0);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0d141d; --surface:#16202e; --surface-2:#1c2a3b; --ink:#eef3f8; --muted:#a7b6c6;
     --line:#2a3a4d; --accent:#2fbf9f; --accent-ink:#06231c; --accent-soft:#12332c;
     --amber:#f2b83b; --amber-soft:#3a2f12; --navy:#0a1828; --navy-ink:#eef3f8;
-    --shadow:0 18px 44px rgba(0,0,0,.38);
+    --shadow:0 18px 44px rgba(0,0,0,.38); --spotlight:rgba(47,191,159,.07); --spotlight-fade:rgba(47,191,159,0);
   }
 }
 *{box-sizing:border-box}
@@ -258,7 +258,7 @@ header.scrolled{box-shadow:0 10px 32px rgba(20,38,63,.12)}
 /* Hero: soft spotlight that follows the pointer + staggered entrance */
 .hero{position:relative; overflow:hidden}
 .hero::before{content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(560px circle at var(--mx,72%) var(--my,28%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%)}
+  background:radial-gradient(min(560px,90vw) circle at var(--mx,72%) var(--my,28%), var(--spotlight), var(--spotlight-fade) 70%)}
 .hero-grid{position:relative}
 .hero-grid>div:first-child>*{animation:rise .7s cubic-bezier(.22,1,.36,1) backwards}
 .hero-grid>div:first-child>*:nth-child(2){animation-delay:.08s}
