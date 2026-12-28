@@ -87,4 +87,100 @@
       document.body.removeChild(ta);
     }
   });
+
+  // ---- Motion & interaction ----
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Scroll progress bar + header shadow
+  var progress = document.createElement('div');
+  progress.id = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  var header = document.querySelector('header');
+  var ticking = false;
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    header.classList.toggle('scrolled', window.scrollY > 8);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive: true});
+  onScroll();
+
+  if (!reduceMotion && 'IntersectionObserver' in window){
+    // Reveal sections/cards as they scroll into view (staggered within a group)
+    var revealTargets = document.querySelectorAll(
+      '.sec-head, .svc, .demo-card, .step, .price-card, .faq details, .contact-grid > div, .price-notes');
+    revealTargets.forEach(function(el){
+      var siblings = el.classList.length
+        ? Array.prototype.filter.call(el.parentElement.children, function(c){
+            return c.classList.contains(el.classList[0]);
+          })
+        : [el];
+      var index = Math.max(0, siblings.indexOf(el));
+      el.style.setProperty('--reveal-delay', Math.min(index, 4) * 0.09 + 's');
+      el.classList.add('reveal');
+    });
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        revealObserver.unobserve(el);
+        // Clean up after the entrance so hover transforms stay snappy
+        setTimeout(function(){ el.classList.remove('reveal', 'in'); el.style.removeProperty('--reveal-delay'); }, 1400);
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    revealTargets.forEach(function(el){ revealObserver.observe(el); });
+
+    // Dashboard demo: bars grow + figures count up when visible
+    var chart = document.querySelector('.chart');
+    if (chart){
+      var chartObserver = new IntersectionObserver(function(entries){
+        if (!entries[0].isIntersecting) return;
+        chart.classList.add('animate');
+        chartObserver.disconnect();
+        document.querySelectorAll('.stat b').forEach(function(el){
+          var target = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10);
+          if (!target) return;
+          var start = null;
+          function tick(now){
+            if (!start) start = now;
+            var t = Math.min((now - start) / 1100, 1);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = '₹' + Math.round(target * eased).toLocaleString('en-IN');
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }, {threshold: 0.4});
+      chartObserver.observe(chart);
+    }
+  }
+
+  if (!reduceMotion && finePointer){
+    // Hero spotlight follows the pointer; preview card tilts gently
+    var hero = document.querySelector('.hero');
+    var heroMock = document.querySelector('.hero .mock');
+    if (hero){
+      hero.addEventListener('pointermove', function(e){
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    }
+    if (heroMock){
+      heroMock.addEventListener('pointermove', function(e){
+        var r = heroMock.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        heroMock.style.transform =
+          'perspective(900px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-3px)';
+      });
+      heroMock.addEventListener('pointerleave', function(){ heroMock.style.transform = ''; });
+    }
+  }
 })();
