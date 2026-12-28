@@ -144,7 +144,7 @@
                     <div class="view" id="view-customer">
                       <p class="biz-name">Glow Studio</p>
                       <p class="biz-sub">Salon &amp; grooming · Open till 9 pm</p>
-                      <p style="margin-top:16px;font-weight:700;font-size:.95rem">Pick a time for tomorrow</p>
+                      <p class="slot-label">Pick a time for tomorrow</p>
                       <div class="slot-row" role="group" aria-label="Demo time slots">
                         <button type="button" class="slot" aria-pressed="false">10:00 am</button>
                         <button type="button" class="slot" aria-pressed="true">11:30 am</button>
@@ -156,7 +156,7 @@
                       <span class="mock-cta" id="slot-cta">Request 11:30 am slot</span>
                     </div>
                     <div class="view" id="view-owner" hidden>
-                      <div class="inbox-head" style="margin-top:0"><strong>Booking requests</strong><span>Owner only</span></div>
+                      <div class="inbox-head inbox-head--flush"><strong>Booking requests</strong><span>Owner only</span></div>
                       <div class="req">
                         <span class="avatar" aria-hidden="true">P</span>
                         <div class="req-main"><b>Priya — Haircut, tomorrow 11:30 am</b><span>Just now · from website</span></div>
@@ -197,17 +197,17 @@
               <div class="mock" role="img" aria-label="Demo dashboard with sample figures: income, expenses and balance for the month, with a weekly bar chart">
                 <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">yourbusiness.in/dashboard</span></div>
                 <div class="mock-body">
-                  <div class="inbox-head" style="margin-top:0"><strong>This month</strong><span>Sample figures</span></div>
+                  <div class="inbox-head inbox-head--flush"><strong>This month</strong><span>Sample figures</span></div>
                   <div class="stat-row">
                     <div class="stat"><span>Income</span><b>₹84,200</b><br><em>▲ 12%</em></div>
                     <div class="stat"><span>Expenses</span><b>₹31,450</b><br><em>▼ 4%</em></div>
                     <div class="stat"><span>Balance</span><b>₹52,750</b><br><em>Healthy</em></div>
                   </div>
                   <div class="chart" aria-hidden="true">
-                    <i class="dim" style="height:38%"></i><i class="dim" style="height:52%"></i><i style="height:64%"></i><i class="dim" style="height:47%"></i><i style="height:78%"></i><i style="height:92%"></i><i style="height:100%"></i>
+                    <i class="dim"></i><i class="dim"></i><i></i><i class="dim"></i><i></i><i></i><i></i>
                   </div>
                   <div class="chart-labels" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-                  <p class="mock-foot" style="margin-top:16px">Best day this week: <b>Saturday</b> — plan staff and stock around it.</p>
+                  <p class="mock-foot mock-foot--spaced">Best day this week: <b>Saturday</b> — plan staff and stock around it.</p>
                 </div>
               </div>
             </div>
@@ -341,9 +341,9 @@
   </section>
 
   <!-- FAQ -->
-  <section style="padding-top:0">
+  <section class="section--flush-top">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:18px">
+      <div class="sec-head sec-head--compact">
         <span class="mono">Common questions</span>
         <h2>Before you ask</h2>
       </div>
@@ -372,8 +372,8 @@
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <span class="mono" style="color:var(--accent);font-weight:600">Start a conversation</span>
-        <h2 style="margin-top:10px">Tell me what your business needs</h2>
+        <span class="mono mono--accent">Start a conversation</span>
+        <h2 class="contact-title">Tell me what your business needs</h2>
         <p class="lead">I'll reply with an honest suggestion — even if it's “you don't need a website yet.” No pressure, no obligation, and the first call is free.</p>
         <div class="contact-slot">
           <b>Email me directly</b>
@@ -400,9 +400,9 @@
           <label>What does your business need?
             <textarea id="f-need" placeholder="e.g. Customers call all day to ask prices and book slots. I want them to book online instead." required></textarea>
           </label>
-          <button class="btn btn-primary" type="submit" style="width:100%">Prepare my enquiry message</button>
+          <button class="btn btn-primary btn--full" type="submit">Prepare my enquiry message</button>
           <p class="form-note">This prepares a ready-to-send message below — open it in your email app addressed to Prasanna, or copy it. Nothing is sent from this page.</p>
-          <p class="form-note" id="form-error" role="alert" style="color:#c0392b;font-weight:600" hidden>Please fill in your name, business and what you need first.</p>
+          <p class="form-note form-error" id="form-error" role="alert" hidden>Please fill in your name, business and what you need first.</p>
         </form>
 
         <div class="prepared" id="prepared" aria-live="polite">
