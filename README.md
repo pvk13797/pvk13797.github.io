@@ -9,7 +9,10 @@ Contact: pvk13797@zohomail.in
 ## Project structure
 
 ```
-index.html      Page markup
-css/style.css   All styles
-js/main.js      Demo interactions and enquiry form
+index.html          Page markup + SEO meta + structured data
+css/style.css       All styles and animations
+js/main.js          Demo interactions, enquiry form, scroll motion
+assets/             Favicon and share image
+robots.txt          Search engine crawl rules
+sitemap.xml         Sitemap for search engines
 ```
